@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-label="Pipeline architecture">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+    <linearGradient id="ingestG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="trainG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="forecastG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="480" fill="url(#bg2)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0f172a">
+    <text x="600" y="42" font-size="22" font-weight="800" text-anchor="middle">End-to-End Pipeline</text>
+    <text x="600" y="66" font-size="13" font-weight="500" fill="#64748b" text-anchor="middle">CSV → sliding window → SimpleRNN → rolling 30-day forecast → chart + CSV</text>
+  </g>
+
+  <!-- THREE LANES -->
+
+  <!-- LANE 1 — Data -->
+  <g transform="translate(40,100)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="340" height="330" rx="14" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/>
+    <rect width="340" height="44" rx="14" fill="url(#ingestG)"/>
+    <rect y="30" width="340" height="14" fill="url(#ingestG)"/>
+    <text x="170" y="28" font-size="14" font-weight="700" fill="white" text-anchor="middle">1 · Data &amp; Features</text>
+
+    <g transform="translate(20,68)" font-size="12" fill="#1c1c1e">
+      <g>
+        <rect width="300" height="54" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="14" y="22" font-weight="700">genmfuture.csv</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">487 daily closes · 2023-07 → 2025-07</text>
+      </g>
+      <g transform="translate(0,68)">
+        <rect width="300" height="54" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="14" y="22" font-weight="700">MinMaxScaler</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">normalise close prices to [0, 1]</text>
+      </g>
+      <g transform="translate(0,136)">
+        <rect width="300" height="54" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="14" y="22" font-weight="700">10-step sliding windows</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">X = (n, 10, 1) · y = next close</text>
+      </g>
+      <g transform="translate(0,204)">
+        <rect width="300" height="42" rx="8" fill="#f0f9ff" stroke="#bae6fd"/>
+        <text x="14" y="20" font-weight="700">Time-aware split</text>
+        <text x="14" y="34" font-size="10.5" fill="#475569">80/20, shuffle=False</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- LANE 2 — Train -->
+  <g transform="translate(420,100)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="340" height="330" rx="14" fill="#ffffff" stroke="#ddd6fe" stroke-width="2"/>
+    <rect width="340" height="44" rx="14" fill="url(#trainG)"/>
+    <rect y="30" width="340" height="14" fill="url(#trainG)"/>
+    <text x="170" y="28" font-size="14" font-weight="700" fill="white" text-anchor="middle">2 · Train (timeser.py)</text>
+
+    <g transform="translate(20,68)" font-size="12" fill="#1c1c1e">
+      <g>
+        <rect width="300" height="54" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+        <text x="14" y="22" font-weight="700">SimpleRNN(50, relu)</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">+ Dense(1) · MSE · Adam</text>
+      </g>
+      <g transform="translate(0,68)">
+        <rect width="300" height="54" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+        <text x="14" y="22" font-weight="700">200 epochs · batch 16</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">tiny model · ~60 KB on disk</text>
+      </g>
+      <g transform="translate(0,136)">
+        <rect width="300" height="54" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+        <text x="14" y="22" font-weight="700">Evaluate on hold-out</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">inverse_transform → price space</text>
+      </g>
+      <g transform="translate(0,204)">
+        <rect width="300" height="42" rx="8" fill="#f5f3ff" stroke="#ddd6fe"/>
+        <text x="14" y="20" font-weight="700">Save .h5</text>
+        <text x="14" y="34" font-size="10.5" fill="#475569">rnn_price_predictor.h5</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- LANE 3 — Forecast -->
+  <g transform="translate(800,100)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect width="360" height="330" rx="14" fill="#ffffff" stroke="#a7f3d0" stroke-width="2"/>
+    <rect width="360" height="44" rx="14" fill="url(#forecastG)"/>
+    <rect y="30" width="360" height="14" fill="url(#forecastG)"/>
+    <text x="180" y="28" font-size="14" font-weight="700" fill="white" text-anchor="middle">3 · Forecast (predrnn.py)</text>
+
+    <g transform="translate(20,68)" font-size="12" fill="#1c1c1e">
+      <g>
+        <rect width="320" height="54" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="14" y="22" font-weight="700">load_model(.h5)</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">no retraining needed</text>
+      </g>
+      <g transform="translate(0,68)">
+        <rect width="320" height="54" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="14" y="22" font-weight="700">Rolling 30-step forecast</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">each pred feeds next window</text>
+      </g>
+      <g transform="translate(0,136)">
+        <rect width="320" height="54" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="14" y="22" font-weight="700">Business-day calendar</text>
+        <text x="14" y="40" font-size="10.5" fill="#475569">pd.tseries.offsets.BDay</text>
+      </g>
+      <g transform="translate(0,204)">
+        <rect width="320" height="42" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+        <text x="14" y="20" font-weight="700">Outputs</text>
+        <text x="14" y="34" font-size="10.5" fill="#475569">forecast_output.csv + matplotlib chart</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- arrows between lanes -->
+  <g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="380" y1="265" x2="420" y2="265"/>
+    <line x1="760" y1="265" x2="800" y2="265"/>
+  </g>
+
+</svg>

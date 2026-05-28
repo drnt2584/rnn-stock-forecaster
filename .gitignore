@@ -1,0 +1,23 @@
+# macOS / Windows / IDE
+.DS_Store
+._*
+Thumbs.db
+.vs/
+.idea/
+.vscode/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# MNIST dataset cache (downloaded automatically by torchvision)
+data/MNIST/
+
+# Generated artefacts you may want to keep, but excluding caches
+*.log

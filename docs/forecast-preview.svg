@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-label="Genting daily close + 30-day forecast">
+  <defs>
+    <linearGradient id="bgF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="histG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="fcstG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" fill="url(#bgF)"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#0f172a">
+    <text x="600" y="28" font-size="16" font-weight="700" text-anchor="middle">Genting Berhad (KLSE) daily close + 30-day RNN forecast</text>
+  </g>
+
+  <!-- grid -->
+  <g stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3">
+    <line x1="60" y1="270" x2="1140" y2="270"/>
+    <line x1="60" y1="210" x2="1140" y2="210"/>
+    <line x1="60" y1="150" x2="1140" y2="150"/>
+    <line x1="60" y1="90"  x2="1140" y2="90"/>
+    <line x1="60" y1="30"  x2="1140" y2="30"/>
+  </g>
+
+  <!-- axes -->
+  <g stroke="#94a3b8" stroke-width="1.5">
+    <line x1="60" y1="30"  x2="60"   y2="270"/>
+    <line x1="60" y1="270" x2="1140" y2="270"/>
+  </g>
+
+  <!-- y labels -->
+  <g font-family="-apple-system" font-size="10" fill="#64748b">
+    <text x="55" y="34"  text-anchor="end">2.92</text>
+    <text x="55" y="154" text-anchor="end">2.20</text>
+    <text x="55" y="274" text-anchor="end">1.48</text>
+    <text x="55" y="20"  text-anchor="end" font-weight="600">MYR</text>
+  </g>
+
+  <!-- historical line -->
+  <polyline points="60.0,106.7 69.9,106.7 79.8,93.3 91.1,88.3 101.0,95.0 111.0,81.7 120.9,68.3 130.8,83.3 140.7,88.3 152.0,85.0 161.9,96.7 171.8,90.0 181.7,100.0 193.1,106.7 203.0,103.3 212.9,111.7 222.8,110.0 232.7,106.7 242.6,106.7 253.9,91.7 263.8,66.7 273.7,68.3 283.6,76.7 293.6,65.0 303.5,73.3 319.0,68.3 328.9,41.7 338.8,73.3 348.8,68.3 360.1,55.0 371.4,43.3 382.7,38.3 392.6,43.3 402.5,41.7 412.5,33.3 422.4,33.3 432.3,53.3 446.4,63.3 456.3,70.0 469.1,80.0 479.0,80.0 490.3,80.0 500.2,78.3 510.1,61.7 521.4,56.7 531.3,75.0 545.5,86.7 556.8,91.7 566.7,93.3 576.6,93.3 588.0,96.7 597.9,78.3 607.8,90.0 617.7,88.3 627.6,105.0 637.5,93.3 647.4,98.3 657.3,96.7 667.2,108.3 677.1,113.3 688.5,123.3 698.4,123.3 708.3,123.3 718.2,125.0 728.1,130.0 738.0,136.7 749.3,140.0 759.2,153.3 769.1,158.3 779.1,166.7 789.0,158.3 798.9,158.3 808.8,163.3 818.7,158.3 832.8,140.0 844.2,150.0 854.1,153.3 864.0,143.3 873.9,145.0 886.6,146.7 898.0,110.0 907.9,116.7 917.8,200.0 927.7,213.3 937.6,218.3 951.7,226.7 964.5,241.7 974.4,258.3 984.3,243.3 994.2,240.0 1004.1,225.0 1015.4,223.3 1026.8,216.7 1036.7,215.0 1046.6,213.3 1060.7,178.3 1070.6,201.7 1080.6,201.7" fill="none" stroke="url(#histG)" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- forecast line -->
+  <polyline points="1082.0,202.5 1083.4,202.9 1084.8,203.1 1086.2,203.3 1090.5,203.3 1091.9,203.4 1093.3,203.5 1094.7,203.5 1096.1,203.6 1100.4,203.7 1101.8,203.7 1103.2,203.8 1104.6,203.9 1106.0,203.9 1110.3,204.0 1111.7,204.0 1113.1,204.1 1114.5,204.2 1115.9,204.2 1120.2,204.3 1121.6,204.3 1123.0,204.4 1124.4,204.5 1125.8,204.5 1130.1,204.6 1131.5,204.6 1132.9,204.7 1134.3,204.8 1135.8,204.8 1140.0,204.9" fill="none" stroke="url(#fcstG)" stroke-width="2.5" stroke-dasharray="5,3" stroke-linejoin="round"/>
+
+  <!-- divider -->
+  <line x1="1080.6" y1="30" x2="1080.6" y2="270" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="1080.6" y="22" font-family="-apple-system" font-size="10" font-weight="600" fill="#d97706" text-anchor="middle">forecast →</text>
+
+  <!-- legend -->
+  <g transform="translate(80,320)" font-family="-apple-system" font-size="12" fill="#334155">
+    <line x1="0" y1="-4" x2="20" y2="-4" stroke="url(#histG)" stroke-width="2"/>
+    <text x="28" y="0">Historical daily close (487 days)</text>
+    <line x1="280" y1="-4" x2="300" y2="-4" stroke="url(#fcstG)" stroke-width="2.5" stroke-dasharray="5,3"/>
+    <text x="308" y="0">SimpleRNN forecast (30 business days)</text>
+  </g>
+</svg>
